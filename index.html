@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Неоновые и световые вывески — изготовление, монтаж, обслуживание</title>
+<meta name="description" content="Неоновые вывески, световые буквы и брендирование интерьера. Собственное производство, монтаж и сервис. Расчёт за один рабочий день.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   ТОКЕНЫ
+   Палитра: спокойный графит и мел, единственный насыщенный
+   цвет отдан самому свету — янтарь трубки и холодный лёд.
+   ============================================================ */
+:root{
+  --night:      #1B212B;
+  --night-2:    #232B36;
+  --chalk:      #EAEDEA;
+  --chalk-2:    #E0E4E0;
+  --ink:        #262C33;
+  --ink-soft:   #5C6670;
+  --moss:       #6C8478;
+  --glow:       #F0C48A;
+  --ice:        #9DC0CE;
+
+  --display: "Unbounded", Georgia, serif;
+  --body:    "Golos Text", system-ui, sans-serif;
+  --util:    "JetBrains Mono", ui-monospace, monospace;
+
+  --pad: clamp(20px, 5vw, 64px);
+  --block: clamp(72px, 9vw, 128px);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:auto} /* прокрутку анимирует скрипт внизу страницы */
+body{
+  margin:0;
+  background:var(--chalk);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:17px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:2px}
+
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+
+/* ---------- служебная типографика ---------- */
+.eyebrow{
+  font-family:var(--util);
+  font-size:12px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.spec{
+  font-family:var(--util);
+  font-size:12.5px;
+  letter-spacing:.02em;
+  color:var(--ink-soft);
+}
+
+/* ============================================================
+   ФИРМЕННЫЙ ПРИЁМ: линия-трубка.
+   Каждый блок отделён волоском с электродом на конце —
+   на нём же стоит подпись блока.
+   ============================================================ */
+.tube-rule{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding-block:var(--block) 40px;
+}
+.tube-rule .cap{
+  width:9px;height:9px;border-radius:50%;
+  background:var(--glow);
+  box-shadow:0 0 0 3px rgba(240,196,138,.18), 0 0 14px rgba(240,196,138,.75);
+  flex:none;
+}
+.tube-rule .line{
+  height:1px;flex:1;
+  background:linear-gradient(90deg,var(--glow),rgba(108,132,120,.45) 12%,rgba(108,132,120,.35));
+}
+.tube-rule .label{
+  font-family:var(--util);
+  font-size:12px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--moss);white-space:nowrap;
+}
+
+/* ============================================================
+   БЛОК 1 — ПЕРВЫЙ ЭКРАН
+   ============================================================ */
+.hero{
+  position:relative;
+  background:var(--night);
+  color:#EDEFF2;
+  min-height:min(92svh,860px);
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  isolation:isolate;
+}
+
+/* --- слайдер: замените содержимое .slide на <video> или <img> --- */
+.stage{position:absolute;inset:0;z-index:-2}
+.slide{
+  position:absolute;inset:0;
+  opacity:0;transition:opacity 1.4s ease;
+}
+.slide.on{opacity:1}
+.slide img,.slide video{width:100%;height:100%;object-fit:cover}
+/* заглушки — удалите, когда появятся реальные съёмки */
+.ph{position:absolute;inset:0}
+.ph-1{background:
+  radial-gradient(60% 55% at 22% 42%, rgba(240,196,138,.34), transparent 62%),
+  radial-gradient(45% 40% at 78% 66%, rgba(157,192,206,.22), transparent 65%),
+  linear-gradient(160deg,#20262F,#141920);}
+.ph-2{background:
+  radial-gradient(48% 44% at 70% 38%, rgba(226,150,160,.30), transparent 64%),
+  radial-gradient(55% 50% at 25% 72%, rgba(108,132,120,.30), transparent 66%),
+  linear-gradient(200deg,#1D242D,#12171D);}
+.ph-3{background:
+  radial-gradient(52% 48% at 46% 30%, rgba(157,192,206,.30), transparent 62%),
+  radial-gradient(40% 38% at 82% 74%, rgba(240,196,138,.24), transparent 66%),
+  linear-gradient(140deg,#232A34,#151A21);}
+.scrim{
+  position:absolute;inset:0;z-index:-1;
+  background:linear-gradient(90deg,rgba(20,25,32,.90) 0%,rgba(20,25,32,.72) 46%,rgba(20,25,32,.34) 100%);
+}
+.grain{
+  position:absolute;inset:0;z-index:-1;opacity:.5;pointer-events:none;
+  background-image:radial-gradient(rgba(255,255,255,.05) 1px,transparent 1px);
+  background-size:3px 3px;
+}
+
+.topbar{
+  position:relative;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+  padding-block:22px;
+}
+.mark{
+  font-family:var(--display);font-weight:600;font-size:17px;letter-spacing:-.01em;
+  display:flex;align-items:center;gap:9px;text-decoration:none;
+}
+.mark i{
+  width:8px;height:8px;border-radius:50%;background:var(--glow);
+  box-shadow:0 0 12px rgba(240,196,138,.9);flex:none;
+}
+.topbar nav{display:flex;gap:26px}
+.topbar nav a{font-size:14.5px;text-decoration:none;opacity:.75}
+.topbar nav a:hover{opacity:1}
+
+.hero-body{flex:1;display:flex;align-items:center;padding-block:clamp(44px,7vw,88px)}
+.hero-inner{max-width:900px}
+
+h1{
+  font-family:var(--display);
+  font-weight:500;
+  font-size:clamp(29px,5vw,62px);
+  line-height:1.1;
+  letter-spacing:-.03em;
+  margin:22px 0 0;
+}
+/* слово, которое «зажигается» */
+.tube{
+  color:#FFF3E2;
+  text-shadow:
+    0 0 8px rgba(240,196,138,.9),
+    0 0 26px rgba(240,196,138,.55),
+    0 0 62px rgba(240,196,138,.35);
+  animation:warmup 2.6s ease-out both;
+}
+@keyframes warmup{
+  0%{opacity:.28;color:#8E8474;text-shadow:none}
+  18%{opacity:1}
+  22%{opacity:.35}
+  30%{opacity:1}
+  36%{opacity:.6}
+  100%{opacity:1}
+}
+.hero p.sub{
+  font-size:clamp(16px,1.6vw,19px);
+  max-width:52ch;color:#C6CCD4;margin:22px 0 0;
+}
+
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 22px;margin-top:36px}
+.btn{
+  font-family:var(--body);font-size:16px;font-weight:600;
+  border:0;border-radius:999px;padding:16px 30px;
+  background:var(--glow);color:#241B0E;
+  text-decoration:none;cursor:pointer;
+  box-shadow:0 0 0 rgba(240,196,138,0);
+  transition:box-shadow .3s ease,transform .2s ease;
+}
+.btn:hover{box-shadow:0 0 34px rgba(240,196,138,.45);transform:translateY(-1px)}
+.tel{display:flex;flex-direction:column;gap:2px;text-decoration:none}
+.tel b{font-family:var(--display);font-size:19px;font-weight:500;letter-spacing:-.02em}
+.tel span{font-family:var(--util);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:#98A2AE}
+
+.trust{
+  display:flex;flex-wrap:wrap;gap:10px 28px;
+  margin-top:42px;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.12);
+  font-family:var(--util);font-size:12.5px;color:#9AA4B0;
+}
+
+.dots{position:relative;display:flex;gap:9px;padding-block:0 30px}
+.dots button{
+  width:26px;height:3px;border:0;padding:0;border-radius:2px;cursor:pointer;
+  background:rgba(255,255,255,.25);transition:background .3s;
+}
+.dots button[aria-current="true"]{background:var(--glow)}
+
+/* ============================================================
+   БЛОК 2 — УСЛУГИ
+   ============================================================ */
+.section{padding-bottom:var(--block)}
+.section:focus{outline:none}
+.hero:focus{outline:none}
+.section-head{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;margin-bottom:52px}
+h2{
+  font-family:var(--display);font-weight:500;
+  font-size:clamp(24px,3.4vw,42px);line-height:1.16;letter-spacing:-.03em;
+  margin:0;
+}
+.section-head p{margin:0;color:var(--ink-soft);max-width:46ch}
+
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--chalk-2)}
+.svc{
+  background:var(--chalk);
+  padding:36px 32px 40px;
+  display:flex;flex-direction:column;gap:14px;
+  transition:background .35s ease;
+}
+.svc:hover{background:#F3F5F2}
+.svc h3{
+  font-family:var(--display);font-weight:500;font-size:19px;letter-spacing:-.02em;line-height:1.25;margin:0;
+}
+.svc p{margin:0;color:var(--ink-soft);font-size:15.5px}
+.svc .spec{margin-top:auto;padding-top:20px;border-top:1px dashed rgba(108,132,120,.4)}
+.glyph{width:44px;height:44px;flex:none;color:var(--moss)}
+
+.extra{
+  margin-top:56px;
+  background:var(--night);color:#DDE2E8;
+  border-radius:14px;
+  padding:clamp(28px,4vw,48px);
+}
+.extra h3{
+  font-family:var(--display);font-weight:500;font-size:22px;letter-spacing:-.02em;margin:0 0 6px;color:#F2F4F6;
+}
+.extra > p{margin:0 0 30px;color:#98A2AE;max-width:52ch}
+.extra ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.extra li{border-top:1px solid rgba(255,255,255,.16);padding-top:18px}
+.extra li b{display:block;font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:-.02em;margin-bottom:8px}
+.extra li span{font-size:15px;color:#A7B1BC}
+
+/* ============================================================
+   БЛОК 3 — РАБОТЫ
+   ============================================================ */
+.work{display:grid;grid-template-columns:repeat(6,1fr);gap:20px}
+.card{
+  position:relative;overflow:hidden;border-radius:12px;
+  background:var(--night-2);
+  min-height:280px;
+  display:flex;align-items:flex-end;
+  text-decoration:none;color:#EDEFF2;
+  grid-column:span 2;
+}
+.card.wide{grid-column:span 4;min-height:340px}
+.card .art{position:absolute;inset:0}
+.card figcaption{
+  position:relative;padding:24px;width:100%;
+  background:linear-gradient(0deg,rgba(17,21,27,.85),transparent);
+}
+.card b{display:block;font-family:var(--display);font-weight:500;font-size:16px;letter-spacing:-.02em;margin-bottom:6px}
+.card .spec{color:#A9B3BE}
+.a1{background:radial-gradient(60% 60% at 35% 45%,rgba(240,196,138,.40),transparent 65%),linear-gradient(150deg,#242B34,#171C23)}
+.a2{background:radial-gradient(55% 55% at 65% 40%,rgba(157,192,206,.38),transparent 65%),linear-gradient(200deg,#212832,#161B21)}
+.a3{background:radial-gradient(50% 50% at 50% 55%,rgba(226,150,160,.34),transparent 65%),linear-gradient(170deg,#252C36,#181D24)}
+.a4{background:radial-gradient(58% 58% at 30% 60%,rgba(108,132,120,.44),transparent 66%),linear-gradient(140deg,#222932,#151A20)}
+.a5{background:radial-gradient(52% 52% at 70% 45%,rgba(240,196,138,.32),transparent 64%),linear-gradient(210deg,#232A33,#171C22)}
+
+/* ============================================================
+   БЛОК 4 — КОНТАКТЫ
+   ============================================================ */
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);align-items:start}
+.channels{display:flex;flex-direction:column;gap:10px;margin-bottom:30px}
+.chan{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border:1px solid var(--chalk-2);border-radius:10px;
+  text-decoration:none;background:#fff;
+  transition:border-color .25s ease,transform .2s ease;
+}
+.chan:hover{border-color:var(--moss);transform:translateY(-1px)}
+/* иконки держим маленькими — иначе SVG растягивается на всю карточку */
+.chan svg{width:20px;height:20px;flex:none;color:var(--moss)}
+.chan .txt{min-width:0}
+.chan b{font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:-.02em;display:block;margin-bottom:1px}
+.chan em{font-style:normal;font-size:13.5px;color:var(--ink-soft);display:block;line-height:1.4}
+
+form{background:#fff;border:1px solid var(--chalk-2);border-radius:14px;padding:clamp(22px,3vw,34px)}
+form h3{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:-.02em;margin:0 0 6px}
+form > p{margin:0 0 24px;color:var(--ink-soft);font-size:15px}
+.field{display:block;margin-bottom:16px}
+.field > span{display:block;font-family:var(--util);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+input,textarea{
+  width:100%;font-family:var(--body);font-size:16px;color:var(--ink);
+  padding:13px 15px;border:1px solid var(--chalk-2);border-radius:9px;background:var(--chalk);
+}
+input:focus,textarea:focus{border-color:var(--moss);background:#fff;outline:none}
+textarea{min-height:92px;resize:vertical}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--ink-soft);margin:6px 0 20px}
+.consent input{width:auto;margin-top:3px;flex:none}
+form .btn{width:100%;text-align:center}
+.sent{display:none;padding:16px;border-radius:9px;background:rgba(108,132,120,.14);color:#3E5A4C;font-size:15px;margin-top:16px}
+.sent.on{display:block}
+
+.map{
+  border-radius:14px;overflow:hidden;border:1px solid var(--chalk-2);
+  background:var(--chalk-2);height:320px;position:relative;
+}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.addr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;margin-top:16px}
+.addr .route{color:var(--moss);text-decoration:none;border-bottom:1px solid rgba(108,132,120,.4);padding-bottom:1px}
+.addr .route:hover{border-bottom-color:var(--moss)}
+
+footer{
+  border-top:1px solid var(--chalk-2);
+  padding-block:26px 34px;margin-top:var(--block);
+  display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;
+  font-size:13.5px;color:var(--ink-soft);
+}
+
+/* ---------- адаптив ---------- */
+@media (max-width:960px){
+  .section-head{grid-template-columns:1fr;align-items:start}
+  .services{grid-template-columns:1fr}
+  .extra ul{grid-template-columns:1fr}
+  .work{grid-template-columns:repeat(2,1fr)}
+  .card,.card.wide{grid-column:span 1}
+  .contact{grid-template-columns:1fr}
+  .topbar nav{display:none}
+}
+@media (max-width:560px){
+  .work{grid-template-columns:1fr}
+  .cta-row{gap:18px}
+  .btn{width:100%;text-align:center}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════ БЛОК 1 — ПЕРВЫЙ ЭКРАН ══════════════ -->
+<header class="hero" id="hero">
+  <div class="stage" id="stage">
+    <!-- Замените каждый .ph на <img src="…"> или <video src="…" autoplay muted loop playsinline> -->
+    <div class="slide on"><div class="ph ph-1"></div></div>
+    <div class="slide"><div class="ph ph-2"></div></div>
+    <div class="slide"><div class="ph ph-3"></div></div>
+  </div>
+  <div class="scrim"></div>
+  <div class="grain"></div>
+
+  <div class="wrap topbar">
+    <a class="mark" href="#hero"><i></i>{Название студии}</a>
+    <nav>
+      <a href="#services">Услуги</a>
+      <a href="#work">Работы</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </div>
+
+  <div class="wrap hero-body">
+    <div class="hero-inner">
+      <p class="eyebrow" style="color:#9AA4B0">Своё производство · дизайн, изготовление, монтаж</p>
+      <h1>Вывески, которые <span class="tube">светят</span> годами, а не сезон.</h1>
+      <p class="sub">Неон ручной гибки и световые буквы в герметичном корпусе IP65. Монтируют те же люди, которые их сделали. Расчёт — за один рабочий день.</p>
+
+      <div class="cta-row">
+        <a class="btn" href="#contact">Рассчитать стоимость</a>
+        <a class="tel" href="tel:+00000000000">
+          <b>+00 000 000 00 00</b>
+          <span>Пн–Сб, 9:00–19:00</span>
+        </a>
+      </div>
+
+      <div class="trust">
+        <span>Трубка 12 мм ручной гибки</span>
+        <span>Гибкий неон 24 В</span>
+        <span>Гарантия 3 года</span>
+        <span>Согласование фасада берём на себя</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap dots" id="dots" aria-label="Переключение слайдов">
+    <button aria-current="true" aria-label="Слайд 1"></button>
+    <button aria-label="Слайд 2"></button>
+    <button aria-label="Слайд 3"></button>
+  </div>
+</header>
+
+<!-- ══════════════ БЛОК 2 — УСЛУГИ ══════════════ -->
+<main>
+<section class="wrap section" id="services">
+  <div class="tube-rule"><i class="cap"></i><span class="label">Что мы делаем</span><span class="line"></span></div>
+
+  <div class="section-head">
+    <h2>Три вещи, которые мы делаем, и всё, что помогает им работать.</h2>
+    <p>Каждый заказ проходит через одни и те же руки: дизайнер, стеклодув, электрик, монтажник. Ничего не отдаём на сторону.</p>
+  </div>
+
+  <div class="services">
+    <article class="svc">
+      <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 34c0-10 5-18 12-18s10 6 6 11-11 3-11-6 6-14 14-14"/><circle cx="10" cy="34" r="2.2" fill="currentColor" stroke="none"/><circle cx="31" cy="7" r="2.2" fill="currentColor" stroke="none"/></svg>
+      <h3>Неоновые вывески</h3>
+      <p>Стеклянная трубка, согнутая вручную по вашему эскизу и наполненная неоном или аргоном. Настоящий неон — с тем самым тёплым светом.</p>
+      <p class="spec">Трубка 8–15 мм · 40+ цветов · улица и интерьер</p>
+    </article>
+
+    <article class="svc">
+      <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="14" width="14" height="20" rx="2"/><rect x="27" y="14" width="14" height="20" rx="2"/><path d="M14 20v8M34 20v8M4 39h40"/></svg>
+      <h3>Световые вывески и буквы</h3>
+      <p>Объёмные буквы, лайтбоксы и фасадные надписи: лицевая, контражурная или контурная засветка — под конкретную стену и её нагрузку.</p>
+      <p class="spec">Акрил · композит · сталь с порошковой окраской</p>
+    </article>
+
+    <article class="svc">
+      <svg class="glyph" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 38V12l12 8 12-8 12 8v18"/><path d="M6 38h36"/><circle cx="30" cy="27" r="4"/></svg>
+      <h3>Брендирование интерьера</h3>
+      <p>Логотипы, надписи и световой декор для ресепшена, баров и шоурумов — то, что гости фотографируют и выкладывают за вас.</p>
+      <p class="spec">Логотипы · слоганы · световые объекты</p>
+    </article>
+  </div>
+
+  <div class="extra">
+    <h3>И всё, что вокруг работы</h3>
+    <p>Считаем отдельно или включаем в проект — как выйдет дешевле для вас.</p>
+    <ul>
+      <li>
+        <b>Консалтинг по проекту</b>
+        <span>Полный расчёт сметы, оптимизация, подбор материалов, дизайн и макет — под ваш запрос. Плюс честный совет, на чём можно не тратиться.</span>
+      </li>
+      <li>
+        <b>Монтажные работы</b>
+        <span>Установка, проводка и подключение на высоте или в помещении силами своей бригады. Замер на объекте — до подписания сметы.</span>
+      </li>
+      <li>
+        <b>Ремонт и обслуживание</b>
+        <span>Погасшие сегменты, вышедшие из строя блоки питания, влага внутри корпуса — в том числе на вывесках, которые делали не мы.</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ══════════════ БЛОК 3 — РАБОТЫ ══════════════ -->
+<section class="wrap section" id="work">
+  <div class="tube-rule"><i class="cap"></i><span class="label">Наши работы</span><span class="line"></span></div>
+
+  <div class="section-head">
+    <h2>Сделано здесь — работает там.</h2>
+    <p>Съёмка после сдачи объекта, а не в цеху. Замените эти пять на свои: в подписях указан состав работ — именно его и читают заказчики.</p>
+  </div>
+
+  <div class="work">
+    <!-- Замените .art на <img src="…" alt="…"> -->
+    <a class="card wide" href="#contact"><div class="art a1"></div><figcaption><b>{Бар} — фасадный неон</b><span class="spec">4,2 × 1,1 м · тёплый белый + янтарный · 2024</span></figcaption></a>
+    <a class="card" href="#contact"><div class="art a2"></div><figcaption><b>{Студия} — логотип на ресепшене</b><span class="spec">Контражурный акрил · 1,8 м</span></figcaption></a>
+    <a class="card" href="#contact"><div class="art a3"></div><figcaption><b>{Кофейня} — надпись в интерьере</b><span class="spec">Гибкий неон · розовый · 2,4 м</span></figcaption></a>
+    <a class="card" href="#contact"><div class="art a4"></div><figcaption><b>{Шоурум} — объёмные буквы</b><span class="spec">Композит · контурная засветка</span></figcaption></a>
+    <a class="card wide" href="#contact"><div class="art a5"></div><figcaption><b>{Отель} — световой объект в лобби</b><span class="spec">Ручная гибка на латунной раме · 3,6 м</span></figcaption></a>
+  </div>
+</section>
+
+<!-- ══════════════ БЛОК 4 — КОНТАКТЫ ══════════════ -->
+<section class="wrap section" id="contact">
+  <div class="tube-rule"><i class="cap"></i><span class="label">Связаться</span><span class="line"></span></div>
+
+  <div class="section-head">
+    <h2>Расскажите об идее — мы перезвоним.</h2>
+    <p>Достаточно наброска на салфетке. Пришлём смету, где материалы, сроки и монтаж расписаны отдельными строками, — без обязательств.</p>
+  </div>
+
+  <div class="contact">
+    <div>
+      <div class="channels">
+        <a class="chan" href="tel:+00000000000">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2Z"/></svg>
+          <span class="txt"><b>+00 000 000 00 00</b><em>Позвонить — Пн–Сб, 9:00–19:00</em></span>
+        </a>
+        <a class="chan" href="https://wa.me/00000000000" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l1.6-4.4A8.4 8.4 0 1 1 8 20.2L3 21Z"/><path d="M9 9c0 4 2 6 6 6"/></svg>
+          <span class="txt"><b>WhatsApp</b><em>Пришлите фото стены — назовём порядок цены</em></span>
+        </a>
+        <a class="chan" href="https://t.me/username" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4 3 11l5 2 2 6 3-4 5 4 3-15Z"/><path d="m8 13 8-6"/></svg>
+          <span class="txt"><b>Telegram</b><em>Удобнее всего для эскизов и файлов</em></span>
+        </a>
+      </div>
+
+      <div class="map">
+        <!-- ЯНДЕКС.КАРТЫ. Замените координаты на свои — они идут в порядке «долгота,широта».
+             ll = центр карты, z = масштаб, pt = метка (pm2rdm — красная метка Яндекса).
+             Координаты проще всего взять так: найти адрес на yandex.ru/maps,
+             кликнуть по зданию правой кнопкой → «Что здесь?» — они появятся в карточке. -->
+        <iframe
+          title="Расположение производства на Яндекс.Картах"
+          loading="lazy"
+          allowfullscreen
+          src="https://yandex.ru/map-widget/v1/?ll=37.617635%2C55.755814&amp;z=16&amp;l=map&amp;pt=37.617635%2C55.755814%2Cpm2rdm"></iframe>
+      </div>
+      <div class="addr spec">
+        <span>Производство: {улица, дом, город}</span>
+        <span>Приём по договорённости</span>
+        <a class="route" href="https://yandex.ru/maps/?rtext=~55.755814%2C37.617635&amp;rtt=auto" target="_blank" rel="noopener">Проложить маршрут →</a>
+      </div>
+    </div>
+
+    <form id="lead" novalidate>
+      <h3>Оставить заявку</h3>
+      <p>Оставьте контакты — перезвоним в течение рабочего дня.</p>
+
+      <label class="field"><span>Имя</span><input name="name" type="text" autocomplete="name" required></label>
+      <label class="field"><span>Телефон</span><input name="phone" type="tel" autocomplete="tel" placeholder="+00 000 000 00 00" required></label>
+      <label class="field"><span>Комментарий — необязательно</span><textarea name="details" placeholder="Например: вывеска «Открыто», примерно 900 × 400 мм, тёплый белый, нужно к середине сентября"></textarea></label>
+
+      <label class="consent"><input type="checkbox" required><span>Согласен на обработку персональных данных и звонок по заявке.</span></label>
+      <button class="btn" type="submit">Отправить заявку</button>
+      <p class="sent" id="sent">Заявка отправлена. Перезвоним на указанный номер.</p>
+    </form>
+  </div>
+
+  <footer>
+    <span>© <span id="yr"></span> {Название студии} — неоновые и световые вывески</span>
+    <span class="spec">{Юр. лицо} · {ИНН}</span>
+  </footer>
+</section>
+</main>
+
+<script>
+/* ---- слайдер первого экрана ---- */
+(function(){
+  var slides = document.querySelectorAll('#stage .slide');
+  var dots   = document.querySelectorAll('#dots button');
+  var i = 0, timer;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function go(n){
+    i = (n + slides.length) % slides.length;
+    slides.forEach(function(s,k){ s.classList.toggle('on', k === i); });
+    dots.forEach(function(d,k){ d.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+  }
+  function play(){ if(!still){ timer = setInterval(function(){ go(i+1); }, 6000); } }
+  dots.forEach(function(d,k){
+    d.addEventListener('click', function(){ clearInterval(timer); go(k); play(); });
+  });
+  play();
+})();
+
+/* ---- форма заявки ----
+   Работает только на фронте. Подключите свою CRM, почтовый обработчик или Telegram-бота. */
+document.getElementById('lead').addEventListener('submit', function(e){
+  e.preventDefault();
+  if(!this.checkValidity()){ this.reportValidity(); return; }
+  document.getElementById('sent').classList.add('on');
+  this.querySelector('button').textContent = 'Отправлено';
+});
+
+/* ---- плавный переход по якорям ----
+   Скролл анимируется вручную, чтобы задать длительность и плавную кривую,
+   а также остановиться чуть выше линии-разделителя, а не в пустоте. */
+(function(){
+  var DURATION = 750;                 // мс, полная длительность прокрутки
+  var OFFSET   = 32;                  // отступ сверху от точки остановки
+  var still    = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function ease(t){ return t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+
+  function targetY(el){
+    // если у блока есть линия-разделитель, целимся в неё: так подпись
+    // блока оказывается вверху экрана, а не за нижней границей отступа
+    var node = el.querySelector('.tube-rule') || el;
+    var y = node.getBoundingClientRect().top + window.pageYOffset - OFFSET;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    return Math.max(0, Math.min(y, max));
+  }
+
+  function glide(to, done){
+    if(still){ window.scrollTo(0, to); done(); return; }
+    var from = window.pageYOffset, dist = to - from, t0 = null;
+    if(Math.abs(dist) < 2){ done(); return; }
+    requestAnimationFrame(function step(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min((ts - t0)/DURATION, 1);
+      window.scrollTo(0, from + dist*ease(p));
+      if(p < 1){ requestAnimationFrame(step); } else { done(); }
+    });
+  }
+
+  document.addEventListener('click', function(e){
+    if(!e.target.closest) return;
+    var link = e.target.closest('a[href^="#"]');
+    if(!link || link.getAttribute('href') === '#') return;
+
+    var id = link.getAttribute('href').slice(1);
+    var el = document.getElementById(id);
+    if(!el) return;
+
+    e.preventDefault();
+    glide(targetY(el), function(){
+      history.replaceState(null, '', '#' + id);
+      // возвращаем фокус в блок — для клавиатуры и скринридеров
+      if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex', '-1');
+      el.focus({preventScroll:true});
+    });
+  });
+
+  // переход по ссылке с якорем извне тоже доводим до нужной точки
+  window.addEventListener('load', function(){
+    if(!location.hash) return;
+    var el = document.getElementById(location.hash.slice(1));
+    if(el) setTimeout(function(){ window.scrollTo(0, targetY(el)); }, 0);
+  });
+})();
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
